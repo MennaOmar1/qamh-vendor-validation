@@ -47,3 +47,52 @@ assert validate_bank_name(valid_iban, "Delta Commercial Bank") is True
 assert validate_bank_name(valid_iban, "Cairo Trade Bank") is False
 
 print("IBAN validation tests passed!")
+
+
+from src.validators import (
+    validate_tax_id,
+    validate_cr_number,
+    validate_cr_office,
+    validate_mobile,
+    validate_email,
+    is_free_email,
+    validate_category
+)
+
+# Tax ID
+assert validate_tax_id("123456789") is True
+assert validate_tax_id("123-456-789") is True
+assert validate_tax_id("12345678") is False
+
+# CR Number
+assert validate_cr_number("1234") is True
+assert validate_cr_number("123456") is True
+assert validate_cr_number("123") is False
+assert validate_cr_number("1234567") is False
+
+# CR Office
+assert validate_cr_office("Cairo") is True
+assert validate_cr_office("Alexandria") is True
+assert validate_cr_office("London") is False
+
+# Mobile
+assert validate_mobile("01004823391") is True
+assert validate_mobile("+20 100 482 3391") is True
+assert validate_mobile("01112345678") is True
+assert validate_mobile("02012345678") is False
+
+# Email
+assert validate_email("supplier@gmail.com") is True
+assert validate_email("supplier.company.com") is False
+assert validate_email("@gmail.com") is False
+
+# Free email warning
+assert is_free_email("supplier@gmail.com") is True
+assert is_free_email("supplier@company.com.eg") is False
+
+# Category
+assert validate_category("raw_materials") is True
+assert validate_category("packaging") is True
+assert validate_category("other") is False
+
+print("R1-R7 validation tests passed!")

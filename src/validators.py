@@ -144,3 +144,70 @@ def validate_bank_name(iban, bank_name):
         return False
 
     return expected_bank.casefold() == bank_name.strip().casefold()
+
+
+def validate_tax_id(tax_id):
+    normalized = normalize_tax_id(tax_id)
+    return bool(re.fullmatch(r"[0-9]{9}", normalized))
+
+
+def normalize_cr_number(cr_number):
+    if not cr_number:
+        return ""
+    value = normalize_digits(cr_number)
+    return re.sub(r"\s+", "", value)
+
+
+def validate_cr_number(cr_number):
+    normalized = normalize_cr_number(cr_number)
+    return bool(re.fullmatch(r"[0-9]{4,6}", normalized))
+
+
+def validate_cr_office(office):
+    if not office:
+        return False
+    return office.strip().casefold() in REGISTRY_OFFICES
+
+
+def validate_mobile(mobile):
+    normalized = normalize_mobile(mobile)
+    return bool(re.fullmatch(r"01[0125][0-9]{8}", normalized))
+
+
+def validate_email(email):
+    if not email or not isinstance(email, str):
+        return False
+
+    if email.count("@") != 1:
+        return False
+
+    name, domain = email.split("@")
+
+    if not name or not domain:
+        return False
+
+    if "." not in domain:
+        return False
+
+    if domain.startswith(".") or domain.endswith("."):
+        return False
+
+    return True
+
+
+def is_free_email(email):
+    if not validate_email(email):
+        return False
+
+    domain = email.split("@")[1].casefold()
+    return domain in FREE_EMAIL_DOMAINS
+
+
+def validate_category(category):
+    if not category:
+        return False
+
+    return category.strip().casefold() in {
+        "raw_materials",
+        "packaging"
+    }
