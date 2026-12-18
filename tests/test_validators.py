@@ -96,3 +96,30 @@ assert validate_category("packaging") is True
 assert validate_category("other") is False
 
 print("R1-R7 validation tests passed!")
+
+
+
+from src.validators import run_basic_validations
+
+test_supplier = {
+    "legal_name": "ABC Company",
+    "tax_id": "12345678",
+    "cr_number": "1234",
+    "cr_office": "Cairo",
+    "category": "raw_materials",
+    "city": "Cairo",
+    "governorate": "Cairo",
+    "contact_name": "Ahmed",
+    "contact_mobile": "01234567890",
+    "contact_email": "abc@gmail.com",
+    "bank_name": "Delta Commercial Bank",
+    "iban": "EG81 0011 5306 2601 8159 0830 1661 3"
+}
+
+result = run_basic_validations(test_supplier)
+
+assert "TAX_ID_INVALID" in result["reasons"]
+assert "FREE_EMAIL_DOMAIN" in result["warnings"]
+assert "IBAN_INVALID" not in result["reasons"]
+
+print("Basic validation integration tests passed!")

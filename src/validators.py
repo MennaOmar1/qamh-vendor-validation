@@ -211,3 +211,85 @@ def validate_category(category):
         "raw_materials",
         "packaging"
     }
+
+
+
+REQUIRED_FIELDS = [
+    "legal_name",
+    "tax_id",
+    "cr_number",
+    "cr_office",
+    "category",
+    "city",
+    "governorate",
+    "contact_name",
+    "contact_mobile",
+    "contact_email",
+    "bank_name",
+    "iban"
+]
+
+
+def run_basic_validations(supplier):
+    reasons = []
+    warnings = []
+
+    # R1: Check required fields
+    for field in REQUIRED_FIELDS:
+        value = supplier.get(field)
+
+        if value is None or str(value).strip() == "":
+            reasons.append(f"MISSING_FIELD:{field}")
+
+    # R2: Tax ID
+    if supplier.get("tax_id") and not validate_tax_id(supplier["tax_id"]):
+        reasons.append("TAX_ID_INVALID")
+
+    # R3: Commercial Registration
+    if supplier.get("cr_number"):
+        if not validate_cr_number(supplier["cr_number"]):
+            reasons.append("CR_INVALID")
+
+    if supplier.get("cr_office"):
+        if not validate_cr_office(supplier["cr_office"]):
+            reasons.append("CR_INVALID")
+
+    # R4: IBAN
+    iban = supplier.get("iban")
+    iban_is_valid = bool(iban) and validate_iban(iban)
+
+    if iban and not iban_is_valid:
+        reasons.append("IBAN_INVALID")
+
+    # R5: Bank name must match IBAN bank code
+    if iban_is_valid and supplier.get("bank_name"):
+        if not validate_bank_name(iban, supplier["bank_name"]):
+            reasons.append("BANK_NAME_MISMATCH")
+
+    # R6a: Mobile
+    if (
+        supplier.get("contact_mobile")
+        and not validate_mobile(supplier["contact_mobile"])
+    ):
+        reasons.append("MOBILE_INVALID")
+
+    # R6b: Email format
+    email = supplier.get("contact_email")
+
+    if email and not validate_email(email):
+        reasons.append("EMAIL_INVALID")
+
+    # R6c: Free email domain
+    elif email and is_free_email(email):
+        warnings.append("FREE_EMAIL_DOMAIN")
+
+    # R7: Category
+    category = supplier.get("category")
+
+    if category and not validate_category(category):
+        reasons.append("OUT_OF_SCOPE_CATEGORY")
+
+    return {
+        "reasons": reasons,
+        "warnings": warnings
+    }
