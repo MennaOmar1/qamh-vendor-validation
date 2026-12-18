@@ -110,7 +110,8 @@ def lookup_vendor(supplier, csv_path=None):
             {
                 "vendor_id": vendor["vendor_id"],
                 "legal_name": vendor["legal_name"],
-                "status": vendor["status"]
+                "status": vendor["status"],
+                "tax_id": vendor["tax_id"]
             }
             for vendor in tax_id_matches
         ],
@@ -118,15 +119,17 @@ def lookup_vendor(supplier, csv_path=None):
             {
                 "vendor_id": vendor["vendor_id"],
                 "legal_name": vendor["legal_name"],
-                "status": vendor["status"]
-            }
+                "status": vendor["status"],
+                "tax_id": vendor["tax_id"]
+            } 
             for vendor in iban_matches
         ],
         "name_matches": [
             {
                 "vendor_id": vendor["vendor_id"],
                 "legal_name": vendor["legal_name"],
-                "status": vendor["status"]
+                "status": vendor["status"],
+                "tax_id": vendor["tax_id"]
             }
             for vendor in name_matches
         ]
