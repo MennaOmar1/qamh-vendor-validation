@@ -163,10 +163,20 @@ def validate_cr_number(cr_number):
     return bool(re.fullmatch(r"[0-9]{4,6}", normalized))
 
 
+
 def validate_cr_office(office):
-    if not office:
+    if not office or not isinstance(office, str):
         return False
-    return office.strip().casefold() in REGISTRY_OFFICES
+
+    normalized = office.strip().casefold()
+
+    # Remove descriptive wording from the office name.
+    normalized = re.sub(r"\s+registry\s+office$", "", normalized)
+
+    # Normalize repeated spaces.
+    normalized = re.sub(r"\s+", " ", normalized).strip()
+
+    return normalized in REGISTRY_OFFICES
 
 
 def validate_mobile(mobile):
