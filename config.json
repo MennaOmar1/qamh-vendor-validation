@@ -1,0 +1,28 @@
+{
+  "gemini": {
+    "model": "gemini-2.5-flash",
+    "timeout_seconds": 60,
+    "max_retries": 4,
+    "max_tool_rounds": 3,
+    "requests_per_minute": 10
+  },
+  "prompts": {
+    "active_version": "extract_v1",
+    "versions": {
+      "extract_v1": "prompts/extract_v1.txt",
+      "extract_v2": "prompts/extract_v2.txt"
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "input_price_per_million_tokens": 0.3,
+    "output_price_per_million_tokens": 2.5,
+    "usd_to_egp": 50.0,
+    "pricing_note": "Illustrative paid-tier prices. Verify against the selected model's official pricing before reporting costs."
+  },
+  "processing": {
+    "max_registrations": 20,
+    "max_requests_per_registration": 3,
+    "cache_enabled": true
+  }
+}

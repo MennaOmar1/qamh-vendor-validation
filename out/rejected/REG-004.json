@@ -1,0 +1,42 @@
+{
+    "registration_id": "REG-004",
+    "source_file": "REG-004.txt",
+    "decision": "rejected",
+    "reasons": [
+        "MISSING_FIELD:contact_name",
+        "MISSING_FIELD:contact_mobile",
+        "MISSING_FIELD:contact_email",
+        "DUPLICATE_TAX_ID"
+    ],
+    "warnings": [],
+    "matches": [
+        {
+            "rule": "R9a",
+            "vendor_id": "V-10027",
+            "status": "active"
+        }
+    ],
+    "supplier": {
+        "legal_name": "Delta Flour Mills Co.",
+        "trade_name": null,
+        "tax_id": "204118375",
+        "cr_number": "12907",
+        "cr_office": "Tanta",
+        "category": "raw_materials",
+        "products": "wheat flour 72% and 82% extraction in 50 kg bags",
+        "street_address": null,
+        "city": "Tanta",
+        "governorate": "Gharbia",
+        "contact_name": null,
+        "contact_role": null,
+        "contact_mobile": "",
+        "contact_email": null,
+        "bank_name": "Nile Capital Bank",
+        "iban": "EG420023622620369974128217226",
+        "conflicts": [],
+        "suspicious_instructions": []
+    },
+    "prompt_version": "extract_v1",
+    "model": "gemini-2.5-flash",
+    "processed_at": "2026-12-19T20:44:24.314077+00:00"
+}
